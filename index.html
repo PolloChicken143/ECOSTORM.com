@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catálogo — Ecostorm</title>
+  <style>
+    :root{
+      --green-1:#195539;
+      --green-2:#a0f3c0;
+      --accent:#2ba54c;
+      --card-bg: #277e36;
+      --muted:#d4dbeb;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    body{margin:0;background:linear-gradient(180deg,#82d682 0%, rgb(170, 216, 164) 100%);color:var(--green-1);}
+    header{background:transparent;padding:24px 20px;display:flex;align-items:center;gap:16px}
+    .logo{width:56px;height:56px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--green-1);box-shadow:0 6px 18px rgba(11,16,10,0.06)}
+    .container{max-width:1100px;margin:18px auto;padding:0 20px}
+
+    /* Catalog */
+    h1{margin:0;font-size:22px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:18px}
+    .card{display:flex;gap:14px;background:var(--card-bg);padding:14px;border-radius:12px;align-items:center;box-shadow:0 6px 20px rgba(15,81,50,0.06)}
+    .card img{width:140px;height:100px;object-fit:cover;border-radius:10px}
+    .info{flex:1}
+    .title{font-weight:700;font-size:16px;margin-bottom:6px}
+    .desc{color:var(--muted);font-size:14px;margin-bottom:8px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .price{font-weight:800;color:var(--green-2)}
+    .btn{background:var(--green-1);color:white;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn.secondary{background:transparent;color:var(--green-1);border:2px solid rgba(174, 255, 216, 0.08)
+
+    /* Order page */
+    #orderView{display:none;padding:26px;background:linear-gradient(180deg,#ffffff, #f8fff8);border-radius:12px;margin-top:18px;box-shadow:0 8px 30px rgba(15,81,50,0.04)}
+    form{max-width:720px}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6efe7;font-size:14px;margin-bottom:12px}
+    .small{font-size:13px;color:var(--muted)}
+    .actions{display:flex;gap:12px;margin-top:8px}
+
+    footer{margin:40px 0 80px;color:var(--muted);font-size:13px}
+
+    /* responsive tweaks */
+    @media (max-width:520px){.card{flex-direction:column;align-items:flex-start}.card img{width:100%;height:160px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;gap:16px">
+      <div class="logo">ES</div>
+      <div>
+        <h1 style="margin-bottom:4px">Catálogo Ecostorm</h1>
+        <div class="small">Productos eco-friendly — bambú y naturaleza</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- CATALOGO -->
+    <section id="catalogView">
+      <p class="small">Selecciona un producto y haz clic en "Hacer pedido" para completar tus datos.</p>
+
+      <div class="grid" id="products">
+        <!-- Producto 1 -->
+        <article class="card">
+          <img src="https://tissueonlinelatinoamerica.com/wp-content/uploads/2023/01/Bampooh-lanza-papel-higienico-de-bambu-100-sostenible-y-ecologico.jpg" alt="Maceta de bambú">
+          <div class="info">
+            <div class="title">Papel igienico/bambu</div>
+            <div class="desc">Papel higienico hecho a base de bambu: suave, resistente y muy ecologico!!</div>
+            <div class="row">
+              <div class="price">$349 MXN</div>
+              <button class="btn" onclick="startOrder('Maceta de bambú eco','$349 MXN')">Hacer pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 2 -->
+        <article class="card">
+          <img src="https://conciencia.eco/wp-content/uploads/2024/05/Elegancia-y-Sostenibilidad-en-Cepillos-de-Dientes-de-Bambu-600x600.webp" alt="Cepillo de dientes de bambú">
+          <div class="info">
+            <div class="title">Cepillo de dientes/bambú (4pz)</div>
+            <div class="desc">cepillos de dientes hechos de fibra de bambu suave y fino, con una buena resistencia y durabilidad.</div>
+            <div class="row">
+              <div class="price">$129 MXN</div>
+              <button class="btn" onclick="startOrder('Cepillo de dientes bambú (4pz)','$129 MXN')">Hacer pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 3 -->
+        <article class="card">
+          <img src="https://welcomehomelima.com/cdn/shop/products/SET-BAMBU-VERDE1_1024x1024.jpg?v=1631569853" alt="Juego de cubiertos bambú">
+          <div class="info">
+            <div class="title">Set cubiertos/bambú</div>
+            <div class="desc">Set de cubiertos con una gran durabilidad y resistencia garantizada (no guarda olores).</div>
+            <div class="row">
+              <div class="price">$199 MXN</div>
+              <button class="btn" onclick="startOrder('Set cubiertos de bambú','$199 MXN')">Hacer pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 4 -->
+        <article class="card">
+          <img src="https://firstgreen.es/cdn/shop/products/Fiambreraecologicadebambuparapublicidadmo6378-40.jpg?v=1738747025" alt="Botella termos bambú">
+          <div class="info">
+            <div class="title">tuppers/bambu</div>
+            <div class="desc">Tuppers hechos con bambu, son muy duraderos y resistentes (no gardan olores).</div>
+            <div class="row">
+              <div class="price">$459 MXN</div>
+              <button class="btn" onclick="startOrder('Termo con recubrimiento bambú','$459 MXN')">Hacer pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 5 -->
+        <article class="card">
+          <img src="https://img.freepik.com/fotos-premium/empaque-papel-bambu-reciclables-tema-cero-residuos_68708-5715.jpg?w=2000" alt="Toalla bambú">
+          <div class="info">
+            <div class="title">Empaques/bambu</div>
+            <div class="desc">Sirven para emprendimientos o regalos sustituyendo plasticos y papel.</div>
+            <div class="row">
+              <div class="price">$289 MXN</div>
+              <button class="btn" onclick="startOrder('Toalla suave de bambú','$289 MXN')">Hacer pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 6 -->
+        <article class="card">
+          <img src="https://i.pinimg.com/originals/35/34/f3/3534f3958f511dc71f6622f0b333739c.jpg" alt="Alfombrilla bambú">
+          <div class="info">
+            <div class="title">tote bags/bambu</div>
+            <div class="desc">Son resistentes y eliminan el uso de material sintetico y plastico.</div>
+            <div class="row">
+              <div class="price">$219 MXN</div>
+              <button class="btn" onclick="startOrder('Alfombrilla decorativa bambú','$219 MXN')">Hacer pedido</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ORDER / FORM -->
+    <section id="orderView">
+      <button class="btn secondary" onclick="goBack()">← Volver al catálogo</button>
+      <h2 id="orderProduct" style="margin-top:12px">Formulario de pedido</h2>
+      <p class="small">Completa tus datos para procesar el pedido. Los campos con * son obligatorios.</p>
+
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <label>Producto seleccionado</label>
+            <input type="text" id="productInput" readonly />
+          </div>
+          <div style="width:150px;min-width:120px">
+            <label>Precio</label>
+            <input type="text" id="priceInput" readonly />
+          </div>
+        </div>
+
+        <label for="country">País *</label>
+        <select id="country" required>
+          <option value="">Selecciona un país</option>
+          <option>México</option>
+          <option>Estados Unidos</option>
+          <option>España</option>
+          <option>Colombia</option>
+          <option>Argentina</option>
+          <option>Otro</option>
+        </select>
+
+        <label for="name">Nombre completo *</label>
+        <input id="name" type="text" placeholder="Ej. Ana Pérez" required />
+
+        <label for="age">Edad *</label>
+        <input id="age" type="number" min="0" max="120" placeholder="Ej. 28" required />
+
+        <label for="email">Correo electrónico *</label>
+        <input id="email" type="email" placeholder="tucorreo@ejemplo.com" required />
+
+        <label for="address">Dirección completa *</label>
+        <textarea id="address" rows="3" placeholder="Calle, número, colonia, ciudad" required></textarea>
+
+        <div class="actions">
+          <button type="submit" class="btn">Enviar pedido</button>
+          <button type="button" class="btn secondary" onclick="resetForm()">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="confirmation" style="display:none;margin-top:18px;padding:12px;border-radius:8px;background:#f0fff4;border:1px solid rgba(45,122,75,0.08)">
+        <strong>¡Pedido recibido!</strong>
+        <p id="confirmText" class="small" style="margin:6px 0 0"></p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Ecostorm — Productos sostenibles con amor por el bambú.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Inicialmente mostramos el catálogo
+    function startOrder(product, price){
+      document.getElementById('catalogView').style.display = 'none';
+      document.getElementById('orderView').style.display = 'block';
+      document.getElementById('productInput').value = product;
+      document.getElementById('priceInput').value = price;
+      document.getElementById('orderProduct').textContent = 'Formulario de pedido — ' + product;
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function goBack(){
+      document.getElementById('orderView').style.display = 'none';
+      document.getElementById('catalogView').style.display = 'block';
+      document.getElementById('confirmation').style.display = 'none';
+    }
+
+    function resetForm(){
+      document.getElementById('orderForm').reset();
+      // Mantener producto y precio
+      document.getElementById('productInput').value = document.getElementById('productInput').value || '';
+      document.getElementById('priceInput').value = document.getElementById('priceInput').value || '';
+    }
+
+    function submitOrder(e){
+      e.preventDefault();
+      // Validaciones básicas
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const age = Number(document.getElementById('age').value);
+      const country = document.getElementById('country').value;
+      const address = document.getElementById('address').value.trim();
+      if(!name || !email || !country || !address || !age){
+        alert('Por favor completa todos los campos obligatorios.');
+        return;
+      }
+      // Aquí podrías enviar los datos a un servidor con fetch(); por ahora mostramos confirmación
+      const product = document.getElementById('productInput').value;
+      const price = document.getElementById('priceInput').value;
+      const text = `Gracias ${name}. Hemos recibido tu pedido de "${product}" (${price}). Te contactaremos en ${email} para coordinar el envío en ${country}.`;
+      document.getElementById('confirmText').textContent = text;
+      document.getElementById('confirmation').style.display = 'block';
+      // Opcional: limpiar formulario manteniendo producto
+      document.getElementById('orderForm').reset();
+      document.getElementById('productInput').value = product;
+      document.getElementById('priceInput').value = price;
+    }
+  </script>
+</body>
+</html>

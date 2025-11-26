@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ECOSTORM - Cuidado del Medio Ambiente</title>
+<style>
+  /* Fuentes */
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Roboto&display=swap');
+
+
+
+
+  /* Variables de color */
+  :root {
+    --verde-claro: #86b688;
+    --verde-oscuro: #89da8d;
+    --azul-claro: #225742;
+    --azul-oscuro: #043a2d;
+    --blanco: #cdf1cf;
+    --negro: #121212;
+    --gris-claro: #6c8652;
+    --gris-oscuro: #333333;
+  }
+
+
+
+
+  /* Reset y base */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--gris-claro);
+    color: var(--gris-oscuro);
+    line-height: 1.6;
+  }
+
+
+
+
+  /* Encabezado */
+  header {
+    position: relative;
+    background: url('https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1224,h=544,fit=crop/mjE5e29rRyHy7x61/pexels-felix-mittermeier-957024-AwvP3ZPnW8ienn3o.jpg') center/cover no-repeat;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    color: var(--blanco);
+    box-shadow: inset 0 0 0 1000px rgba(0,0,0,0.35);
+  }
+  header img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--verde-claro);
+    margin-right: 20px;
+    background-color: var(--blanco);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+  }
+  header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.8rem;
+    margin: 0;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+  }
+
+
+
+
+  /* Contenedor principal */
+  .container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 15px;
+  }
+
+
+
+
+  /* Sección de productos */
+  section.products {
+    margin-bottom: 50px;
+  }
+  section.products h2 {
+    text-align: center;
+    color: var(--verde-oscuro);
+    margin-bottom: 25px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+
+
+
+  /* Tarjetas */
+  .card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--blanco);
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  }
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--verde-claro);
+  }
+  .card-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-content h3 {
+    margin: 0 0 10px;
+    color: var(--azul-oscuro);
+  }
+  .card-content p {
+    flex-grow: 1;
+    font-size: 0.9rem;
+    color: var(--gris-oscuro);
+  }
+  .btn-info {
+    margin-top: 15px;
+    background-color: var(--verde-claro);
+    border: none;
+    color: var(--blanco);
+    padding: 10px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-info:hover {
+    background-color: var(--verde-oscuro);
+  }
+
+
+
+
+  /* Sección de información ODS */
+  section.ods {
+    background-color: var(--azul-claro);
+    padding: 30px 20px;
+    border-radius: 15px;
+    color: var(--blanco);
+    margin-bottom: 50px;
+  }
+  section.ods h2 {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 20px;
+  }
+  section.ods p {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+
+
+
+  /* Sección de colaboraciones */
+  section.collaborations {
+    margin-bottom: 50px;
+  }
+  section.collaborations h2 {
+    text-align: center;
+    color: var(--verde-oscuro);
+    margin-bottom: 25px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .collab-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+  .collab-item {
+    background: var(--blanco);
+    border-radius: 15px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    padding: 20px;
+    max-width: 300px;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  .collab-item:hover {
+    transform: scale(1.05);
+  }
+  .collab-item img {
+    width: 80px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+  }
+  .collab-item h3 {
+    margin: 10px 0 5px;
+    color: var(--azul-oscuro);
+  }
+  .collab-item p {
+    font-size: 0.9rem;
+    color: var(--gris-oscuro);
+  }
+
+
+
+
+  /* Pie de página */
+  footer {
+    background-color: var(--negro);
+    color: var(--gris-claro);
+    text-align: center;
+    padding: 20px 15px;
+    font-size: 0.9rem;
+  }
+  footer a {
+    color: var(--verde-claro);
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+  }
+  footer a:hover {
+    color: var(--verde-oscuro);
+  }
+
+
+
+
+  /* Responsive */
+  @media(max-width: 600px) {
+    header {
+      flex-direction: column;
+      height: auto;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    header img {
+      margin: 0 0 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+
+
+
+<header>
+  <img src="https://e7.pngegg.com/pngimages/42/594/png-clipart-giant-panda-red-panda-cuteness-bamboo-panda-eating-bamboo-mammal-animals.png"> <!-- Aquí va el logo real -->
+  <h1>ECOSTORM</h1>
+</header>
+
+
+
+
+<div class="container">
+
+
+
+
+  <section class="products" id="productos">
+    <h2>Esto es ECOSTORM</h2>
+    <div class="card-container">
+      <div class="card">
+        <img src="https://cdn.euroinnova.edu.es/img/subidasEditor/dise%C3%B1o%20sin%20t%C3%ADtulo%20(93)-1667422966.webp" alt="Cepillos de dientes de bambú" />
+        <div class="card-content">
+          <h3>¿QUE SOMOS?</h3>
+          <p>Has click en el boton de "Mas informacion" para saber sobre nosotros.</p>
+          <a href="qs.html" class="btn-info">Más información</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://www.easycargo3d.com/wp-content/webp-express/webp-images/uploads/2023/03/Green.jpg.webp" alt="Papel higiénico de bambú" />
+        <div class="card-content">
+          <h3>Proposito</h3>
+          <p>Aqui sabras nuestros objetivos.</p>
+          <a href="prop.html" class="btn-info">Más información</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://cdn0.ecologiaverde.com/es/posts/6/1/3/que_es_la_ecologia_industrial_con_ejemplos_1316_600.jpg" alt="Botellas reutilizables" />
+        <div class="card-content">
+          <h3>¿Por que iniciamos?</h3>
+          <p>Hay muchas razones por las que nacio esta empresa, averigualas aqui.</p>
+          <a href="origen.html" class="btn-info">Más información</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://thumbs.dreamstime.com/b/flecha-verde-de-la-gr%C3%A1fica-crecimiento-que-se-eleva-sobre-plantas-j%C3%B3venes-simbolizan-el-%C3%A9xito-empresarial-y-progreso-financiero-390160625.jpg" alt="Bolas plásticas biodegradables" />
+        <div class="card-content">
+          <h3>Nuestro progreso empresarial</h3>
+          <p>Aqui puedes encontrar la innovacion mas reciente de la empresa.</p>
+          <a href="progreso.html" class="btn-info">Más información</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.griddo.universitatcarlemany.com/c/cover/q/95/w/752/h/424.87/p/center/f/jpeg/que-es-la-ecologia" alt="Bolsas reutilizables" />
+        <div class="card-content">
+          <h3>Aportaciones</h3>
+          <p>Todo lo que hemos logrado hasta ahora esta aqui.</p>
+          <a href="aportaciones.html" class="btn-info">Más información</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://www.geologos.com.ar/wp-content/uploads/2022/11/Dia-de-la-Ecologia.jpg" alt="Velas ecológicas" />
+        <div class="card-content">
+          <h3>NUESTRO CATALOGO</h3>
+          <p>Estos son los productos que nos ayudan a finanziar la mision de ECOSTORM, elige tus favoritos.</p>
+          <a href="index.html" class="btn-info">Más información</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <section class="ods" id="ods">
+    <h2>Objetivo de Desarrollo Sostenible Nº 13: Acción por el Clima</h2>
+    <p>
+      El Objetivo 13 de la Agenda 2030 busca adoptar medidas urgentes para combatir el cambio climático y sus impactos.
+      La contaminación ambiental causada por plásticos y materiales no biodegradables es uno de los principales retos.
+      ECOSTORM contribuye a la acción por el clima ofreciendo productos sostenibles que ayudan a reducir las emisiones de carbono,
+      evitar la contaminación de ecosistemas y fomentar un consumo responsable.
+      <br><br>
+      La fabricación de productos ecológicos como cepillos de dientes y papel higiénico de bambú, botellas y bolas plásticas biodegradables,
+      además de colaboraciones con empresas comprometidas con el medio ambiente, forman parte de nuestro compromiso para un futuro más verde.
+      <br><br>
+      Es triste ver cómo nosotros nos esperamos cada vez más en poder destruir nuestro planeta contaminándolo con desechos plásticos y residuos
+      de basura los cuales contaminan el medio ambiente ecosistemas y hábitats de seres vivos, es por eso que nuestra empresa intenta ayudar con
+      un granito de arena disminuyendo tus problemas promoviendo el consumo responsable y ecológico, nos basamos sin poder fomentar el cuidado del
+      medio ambiente en base a productos hechos a base de bambú al igual que nos esperamos en que esta práctica de vida ecológica no sea una
+      obligación sino como un gusto un placer por realizar nos enfocamos en la atención al cliente en la satisfacción para el cliente dándole esa
+      atención en conferencias actividades etcétera esto nos ayuda a convivir aún más con el cliente y poder armar una comunidad más fuerte en esto
+      se basa nuestra empresa ecostorm
+    </p>
+  </section>
+
+
+
+
+  <section class="collaborations" id="colaboraciones">
+    <h2>Colaboraciones con empresas comprometidas</h2>
+    <div class="collab-list">
+      <div class="collab-item">
+        <img src="https://media.admagazine.com/photos/618a5e0ecc7069ed5077c4af/16:9/w_2560%2Cc_limit/93598.jpg" alt="EcoPack" />
+        <h3>Administracion principal</h3>
+        <p>Actualmente Latinoamerica es nuesro mayor aportador a la mision de ECOSTORM.</p>
+      </div>
+      <div class="collab-item">
+        <img src="https://thumbs.dreamstime.com/b/icono-de-llamada-animaci%C3%B3n-anillo-tel%C3%A9fono-signo-en-fondo-verde-iconos-conjunto-contactos-im%C3%A1genes-alta-calidad-310304169.jpg" alt="GreenBottle Co." />
+        <h3>Contactos.</h3>
+        <p>Pueden hablar con toda nuestra atencion a traves de estos numeros telefonicos:
+            56 3000 4378, 55 2150 0260.
+        </p>
+      </div>
+      <div class="collab-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsgMgILENy6jN6T1SdH0FEkZuMvt49z32RVg&s" alt="Bamboo Life" />
+        <h3>Colaboraciones</h3>
+        <p>Actualmente trabajan con nosoros la ONU, Eco Pack, la AGENDA 2030, PEPSICO, COCALOLA y Oral-B.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+
+</div>
+
+
+
+
+<footer>
+  <p>Fuentes basadas en la <a href="https://www.un.org/sustainabledevelopment/es/climate-action/" target="_blank" rel="noopener noreferrer">Agenda 2030 - ODS 13</a> y <a href="https://www.ecowatch.com/" target="_blank" rel="noopener noreferrer">EcoWatch</a></p>
+  <p>© 2025 ECOSTORM - Todos los derechos reservados</p>
+</footer>
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+

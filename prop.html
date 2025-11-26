@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ecostrom - Servicios Ambientales</title>
+  <style>
+    :root{
+      --blue:#aac97e;
+      --white:#5c7933;
+      --nav-height:72px;
+      --btn-bg: #5c7933;
+      --btn-color: #ffffff;
+      --btn-hover: #47602a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:#fafafa;
+      color:#222;
+    }
+
+
+    /* NAV */
+    .navbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 48px;
+      background:var(--white);
+      box-shadow:0 2px 6px rgba(0,0,0,0.08);
+      position:fixed;
+      width:100%;
+      top:0;
+      height:var(--nav-height);
+      z-index:1000;
+    }
+    .brand{
+      font-size:28px;
+      font-weight:700;
+      color:#ffffff;
+      letter-spacing:1px;
+    }
+    .menu{display:flex;gap:26px;align-items:center}
+    .menu a{
+      color:#1a1a1a;
+      text-decoration:none;
+      font-size:15px;
+      transition:color .18s;
+    }
+    .menu a:hover{color:#aac97e}
+
+
+    /* MAIN LAYOUT */
+    .container{
+      display:flex;
+      margin-top: calc(var(--nav-height) + 32px);
+      min-height: calc(100vh - var(--nav-height) - 32px);
+    }
+
+
+    /* LEFT IMAGE (cover) - imagen elegida */
+    .left-image{
+      width:50%;
+      min-height:400px;
+      background-image: url("https://simiplaneta.com/assets/images/articulos/comienza-2024-con-buenos-habitos-para-cuidar-el-planeta.jpg");
+      background-size:cover;
+      background-position: center;
+    }
+
+
+    /* RIGHT BOX */
+    .right-box{
+      width:50%;
+      background: var(--blue);
+      color: var(--white);
+      padding:64px 56px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+    }
+    .right-box h2{
+      margin:0 0 18px;
+      font-size:36px;
+      line-height:1.05;
+      font-weight:700;
+    }
+    .right-box p{margin:0 0 18px;font-size:18px;line-height:1.6;color:#e6f3ff}
+    .right-box ul{
+      margin:0;
+      padding-left:18px;
+      list-style: none;
+      color:#e9f6ff;
+    }
+    .right-box ul li{
+      position:relative;
+      padding-left:18px;
+      margin-bottom:12px;
+      line-height:1.6;
+      font-size:17px;
+    }
+    .right-box ul li:before{
+      content: "–";
+      position:absolute;
+      left:0;
+      color:#cfe9ff;
+      font-weight:600;
+    }
+
+
+    /* BUTTON for video */
+    .video-btn {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 12px 20px;
+      background: var(--btn-bg);
+      color: var(--btn-color);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background .18s, transform .12s;
+      align-self: flex-start;
+      box-shadow: 0 6px 16px rgba(92,121,51,0.18);
+    }
+    .video-btn:hover { background: var(--btn-hover); transform: translateY(-2px); }
+
+
+    /* Responsive */
+    @media (max-width:900px){
+      .container{flex-direction:column}
+      .left-image, .right-box{width:100%}
+      .left-image{height:40vh}
+      .right-box{padding:36px}
+      .menu{display:none}
+      .video-btn{align-self: stretch; text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="brand"> <h2 style="margin:0; color:#ffffff">Ecostrom</h2> </div>
+  </header>
+
+
+  <!-- CONTENIDO -->
+  <main class="container">
+    <!-- IZQUIERDA: imagen real (bambú) -->
+    <div class="left-image" role="img" aria-label="Fotografía de bambú verde"></div>
+
+
+    <!-- DERECHA: contenido -->
+    <aside class="right-box">
+      <h2>Nuestro Proposito</h2>
+
+
+      <h3 style="font-weight:600; color:#f8fff8; margin-top:0; font-size:18px;">
+        El propósito de nuestra empresa es poder disminuir la cantidad de residuos que se generan con los plásticos y basura que tiramos, aunque nuestro catálogo de productos no es tan extenso, con el tiempo se tiene la visión de poder tener un catálogo amplio de artículos de uso diario que sean ecofriendly y biodegradables, para no seguir dañando a nuestro hermoso planeta y que la gente no lo vea como una obligación sino como algo agradable.
+      </h3>
+
+
+      <!-- BOTÓN QUE LLEVA AL VIDEO INDICADO -->
+      <a class="video-btn"
+         href="https://www.youtube.com/watch?v=QsPCv-mtYps"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Ver video sobre la importancia de productos hechos a base de bambú">
+        Ver video: Productos de bambú
+      </a>
+
+
+    </aside>
+  </main>
+
+
+</body>
+</html>
